@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Models...
+
+model user_profiles {
+  profile_id    String   @id @default(uuid())
+  user_id       String   @unique
+  full_name     String?
+  phone_number  String?
+  linkedin_url  String?
+  portfolio_url String?
+  resumes       resumes[] @relation("userResumes")
+}
+
+model resumes {
+  resume_id         String   @id @default(uuid())
+  user_id           String
+  version_number    Int
+  s3_storage_path   String
+  original_filename String
+  created_at        DateTime @default(now())
+  is_deleted        Boolean  @default(false)
+
+  user              user_profiles @relation("userResumes", fields: [user_id], references: [user_id])
+  structured_data   resume_structured_data[] @relation("resumeStructuredData")
+
+  @@index([user_id], name: "idx_resumes_user_id")
+  @@unique([user_id, version_number])
+}
+
+model resume_structured_data {
+  data_id        String   @id @default(uuid())
+  resume_id      String
+  parsed_content Json
+  extracted_at   DateTime @default(now())
+
+  resume         resumes @relation("resumeStructuredData", fields: [resume_id], references: [resume_id])
+
+  @@index([resume_id], name: "idx_structured_data_resume_id")
+}

@@ -3,11 +3,10 @@
   "version": "0.1.0",
   "description": "Profile service for Resume Forge X",
   "main": "dist/server.js",
-  "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js",
-    "dev": "ts-node-dev --respawn --transpile-only --no-notify src/server.ts",
+    "dev": "ts-node --transpile-only src/server.ts",
     "lint": "eslint . --ext .ts",
     "test": "jest"
   },
@@ -17,6 +16,7 @@
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1011.0",
     "@aws-sdk/s3-request-presigner": "^3.1011.0",
+    "@prisma/adapter-pg": "^7.5.0",
     "@prisma/client": "^7.5.0",
     "bull": "^4.16.5",
     "dotenv": "^17.3.1",

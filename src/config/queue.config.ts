@@ -1,3 +1,4 @@
+import "./env.js";
 import Queue from "bull";
 
 const { REDIS_URL } = process.env;
